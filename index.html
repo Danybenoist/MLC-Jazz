@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MLC Jazz — Restaurant & Jazz Lounge</title>
+  <meta name="description" content="Ambiance jazz, cuisine bistronomique, cocktails & musique live à Dakar. Réservez votre table chez MLC Jazz." />
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body data-theme="dark">
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header container">
+    <a class="logo" href="#" aria-label="Accueil MLC Jazz">
+      <svg class="logo-mark" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+        <!-- petit sax doré -->
+        <path d="M16.5 3a1 1 0 0 0 0 2h1.3c.7 0 1.2.6 1.2 1.2v3.6a3.8 3.8 0 0 1-3.8 3.8c-1.7 0-3.1 1.4-3.1 3.1a2.3 2.3 0 0 1-3.9 1.6l-2.7-2.3a1 1 0 1 0-1.3 1.5l2.7 2.3A4.3 4.3 0 0 0 12 20.7c2.9 0 5.1-2.3 5.1-5.1 0-.6.5-1.1 1.1-1.1a5.8 5.8 0 0 0 5.8-5.8V6.2A3.2 3.2 0 0 0 17.8 3h-1.3z" />
+      </svg>
+      <span>MLC <em>Jazz</em></span>
+    </a>
+
+    <nav class="nav">
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="navMenu">☰</button>
+      <ul id="navMenu" class="nav-list">
+        <li><a href="#hero">Accueil</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reservation">Réservation</a></li>
+        <li><a href="#evenements">Événements</a></li>
+        <li><a href="#infos">Infos</a></li>
+      </ul>
+    </nav>
+
+    <button id="themeToggle" class="theme-toggle" aria-label="Basculer le thème">☀️</button>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section id="hero" class="hero">
+      <picture>
+        <!-- Mets ton image /assets/hero.jpg -->
+        <img src="./assets/hero.jpg" alt="Salle chaleureuse, lumière rouge bordeaux et saxophone" />
+      </picture>
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <h1>Ambiance jazz, cuisine bistronomique.</h1>
+        <p>Cocktails, live sessions & chaleur du bordeaux — Dakar.</p>
+        <a class="btn btn-gold" href="#reservation">Réserver une table</a>
+      </div>
+    </section>
+
+    <!-- ===== Menu ===== -->
+    <section id="menu" class="container section">
+      <h2 class="section-title"><span>Menu du soir</span></h2>
+      <div class="grid">
+        <article class="card reveal">
+          <img src="./assets/plat1.jpg" alt="Magret de canard laqué" />
+          <div class="card-body">
+            <h3>Magret de canard</h3>
+            <p class="price">12 500 F CFA</p>
+            <p>Purée maison, jus corsé, éclats de pistache.</p>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <img src="./assets/plat2.jpg" alt="Tagliatelles aux crevettes" />
+          <div class="card-body">
+            <h3>Tagliatelles aux crevettes</h3>
+            <p class="price">9 800 F CFA</p>
+            <p>Ail, citron, persil, huile d’olive.</p>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <img src="./assets/plat3.jpg" alt="Cheesecake fruits rouges" />
+          <div class="card-body">
+            <h3>Cheesecake fruits rouges</h3>
+            <p class="price">6 500 F CFA</p>
+            <p>Coulis de framboise, zeste de citron vert.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Réservation ===== -->
+    <section id="reservation" class="container section">
+      <h2 class="section-title"><span>Réservation</span></h2>
+      <form id="bookingForm" class="form" novalidate>
+        <div class="form-row">
+          <label>Nom
+            <input type="text" name="name" placeholder="Votre nom" required />
+          </label>
+          <label>Téléphone
+            <input type="tel" name="phone" inputmode="tel" placeholder="+221..." required />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Date
+            <input type="date" name="date" required />
+          </label>
+          <label>Heure
+            <input type="time" name="time" required />
+          </label>
+          <label>Personnes
+            <input type="number" name="guests" min="1" max="12" value="2" required />
+          </label>
+        </div>
+        <label>Message
+          <textarea name="message" rows="4" placeholder="Allergies, préférences…"></textarea>
+        </label>
+
+        <button class="btn btn-gold" type="submit">Envoyer la demande</button>
+        <p id="formMsg" class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- ===== Événements ===== -->
+    <section id="evenements" class="container section">
+      <h2 class="section-title"><span>Événements</span></h2>
+      <ul class="events">
+        <li class="reveal">
+          <svg class="icon"><use href="#icon-sax"/></svg>
+          Live jazz : jeudi–samedi, 21h · Sax & Friends
+        </li>
+        <li class="reveal">
+          <svg class="icon"><use href="#icon-sax"/></svg>
+          Soirée standards : 1<sup>er</sup> vendredi du mois
+        </li>
+        <li class="reveal">
+          <svg class="icon"><use href="#icon-sax"/></svg>
+          Jam session ouverte : dernier dimanche
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Galerie ===== -->
+    <section class="container section">
+      <h2 class="section-title"><span>Galerie</span></h2>
+      <div class="gallery">
+        <img class="reveal" src="./assets/live1.jpg" alt="Saxophoniste en scène" />
+        <img class="reveal" src="./assets/live2.jpg" alt="Détails laiton et lumières rouges" />
+        <img class="reveal" src="./assets/live3.jpg" alt="Pianiste lors d'une session live" />
+        <img class="reveal" src="./assets/salle1.jpg" alt="Salle bordeaux velours" />
+        <img class="reveal" src="./assets/cocktail1.jpg" alt="Cocktail signature doré" />
+        <img class="reveal" src="./assets/detail1.jpg" alt="Décor art déco" />
+      </div>
+    </section>
+
+    <!-- ===== Infos ===== -->
+    <section id="infos" class="container section">
+      <h2 class="section-title"><span>Informations</span></h2>
+      <div class="infos">
+        <div class="info-block reveal">
+          <h3>Horaires</h3>
+          <p>Mar–Dim : 12h–15h • 19h–23h</p>
+          <p>Concerts : Jeu–Sam à 21h</p>
+        </div>
+        <div class="info-block reveal">
+          <h3>Adresse</h3>
+          <p>Plateau, Dakar</p>
+          <p><a class="link" href="#" target="_blank" rel="noopener">Voir sur Google Maps</a></p>
+        </div>
+        <div class="info-block reveal">
+          <h3>Contact</h3>
+          <p><a class="link" href="tel:+221700000000">+221 70 00 00 000</a></p>
+          <p><a class="link" href="mailto:contact@mlcjazz.com">contact@mlcjazz.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <small>© <span id="year"></span> — MLC Jazz • Restaurant & Jazz Lounge</small>
+  </footer>
+
+  <!-- ===== SVG Symbols ===== -->
+  <svg width="0" height="0" class="hidden">
+    <symbol id="icon-sax" viewBox="0 0 24 24">
+      <path d="M16.5 3a1 1 0 0 0 0 2h1.3c.7 0 1.2.6 1.2 1.2v3.6a3.8 3.8 0 0 1-3.8 3.8c-1.7 0-3.1 1.4-3.1 3.1a2.3 2.3 0 0 1-3.9 1.6l-2.7-2.3a1 1 0 1 0-1.3 1.5l2.7 2.3A4.3 4.3 0 0 0 12 20.7c2.9 0 5.1-2.3 5.1-5.1 0-.6.5-1.1 1.1-1.1a5.8 5.8 0 0 0 5.8-5.8V6.2A3.2 3.2 0 0 0 17.8 3h-1.3z" />
+    </symbol>
+  </svg>
+</body>
+</html>
